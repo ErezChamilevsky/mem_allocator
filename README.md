@@ -27,6 +27,22 @@ I wrote this mainly to understand how low-level memory management works and how 
 The same memory is reused, so no new allocations happen after initialization.
 
 ---
+## Why I wrote this
+
+I wanted to get more comfortable with:
+
+- memory layout
+- alignment
+- custom allocators
+- avoiding unnecessary allocations
+
+## Notes
+
+- Only supports fixed-size allocations (16 bytes)
+- No safety checks (e.g. double free, invalid pointer)
+- Not thread-safe
+- The user is responsible for object construction/destruction if needed
+
 
 ## Example
 
@@ -41,20 +57,3 @@ pool.deallocate(a);
 void* c = pool.allocate(); // should reuse 'a'
 
 ---
-
-## Notes / limitations
-
-- Only supports fixed-size allocations (16 bytes)
-- No safety checks (e.g. double free, invalid pointer)
-- Not thread-safe
-- The user is responsible for object construction/destruction if needed
-
----
-## Why I wrote this
-
-I wanted to get more comfortable with:
-
-- memory layout
-- alignment
-- custom allocators
-- avoiding unnecessary allocations
